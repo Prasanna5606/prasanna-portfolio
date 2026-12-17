@@ -15,6 +15,7 @@ import {
 import { type FileId, PROFILE, PROJECTS, RESEARCH_PAPER } from '../../data/portfolioData';
 import { CodeBlock } from '../CodeBlock';
 import { GitHubIcon, LinkedInIcon } from '../SocialIcons';
+import prasannaPhoto from '../../assets/prasanna.jpg';
 
 interface ReadmeViewProps {
   onOpenFile: (id: FileId) => void;
@@ -108,103 +109,129 @@ export const ReadmeView: React.FC<ReadmeViewProps> = ({ onOpenFile, onOpenTermin
             <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#3FB950]/10 blur-3xl pointer-events-none" />
             <div className="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#58A6FF]/10 blur-3xl pointer-events-none" />
 
-            <div className="relative z-10 max-w-3xl space-y-5">
-              <div className="inline-flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#161B22] border border-[#30363D] font-mono text-[11px] text-[#3FB950]">
-                  <Sparkles className="w-3 h-3" />
-                  <span>HELLO_WORLD // ENGINEER_PROFILE</span>
-                </span>
-                <span className="font-mono text-[11px] text-[#8B949E]">
-                  Trichy, India • KCET CSE &apos;27
-                </span>
-              </div>
-
-              <div>
-                <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#E6EDF3] leading-[1.15]">
-                  {PROFILE.name}{' '}
-                  <span className="text-[#8B949E] font-normal block sm:inline">
-                    — {PROFILE.role}
+            <div className="relative z-10 flex flex-col-reverse lg:flex-row lg:items-center justify-between gap-7 lg:gap-10">
+              <div className="flex-1 max-w-3xl space-y-5">
+                <div className="inline-flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#161B22] border border-[#30363D] font-mono text-[11px] text-[#3FB950]">
+                    <Sparkles className="w-3 h-3" />
+                    <span>HELLO_WORLD // ENGINEER_PROFILE</span>
                   </span>
-                </h1>
-              </div>
+                  <span className="font-mono text-[11px] text-[#8B949E]">
+                    Trichy, India • KCET CSE &apos;27
+                  </span>
+                </div>
 
-              <p className="text-sm sm:text-base text-[#8B949E] leading-relaxed">
-                {PROFILE.summary}
-              </p>
-
-              {/* Domain Tags */}
-              <div className="flex flex-wrap gap-2 pt-1">
-                {['Java', 'Python', 'Full-Stack Web & Flutter', 'Applied ML', 'ESP32 IoT'].map(
-                  (tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded-md border border-[#21262D] bg-[#161B22]/80 font-mono text-[11.5px] text-[#C9D1D9]"
-                    >
-                      {tag}
+                <div>
+                  <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#E6EDF3] leading-[1.15]">
+                    {PROFILE.name}{' '}
+                    <span className="text-[#8B949E] font-normal block sm:inline">
+                      — {PROFILE.role}
                     </span>
-                  )
-                )}
+                  </h1>
+                </div>
+
+                <p className="text-sm sm:text-base text-[#8B949E] leading-relaxed">
+                  {PROFILE.summary}
+                </p>
+
+                {/* Domain Tags */}
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {['Java', 'Python', 'Full-Stack Web & Flutter', 'Applied ML', 'ESP32 IoT'].map(
+                    (tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded-md border border-[#21262D] bg-[#161B22]/80 font-mono text-[11.5px] text-[#C9D1D9]"
+                      >
+                        {tag}
+                      </span>
+                    )
+                  )}
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => onOpenFile('hydroponic')}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#2EA043] hover:bg-[#3FB950] text-[#0D1117] font-mono text-xs font-bold transition-all shadow-lg shadow-[#2EA043]/15 cursor-pointer"
+                  >
+                    <span>Explore Projects</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-[#30363D] bg-[#161B22] hover:border-[#58A6FF]/60 hover:text-[#58A6FF] text-[#E6EDF3] font-mono text-xs transition-colors"
+                  >
+                    <GitHubIcon className="w-4 h-4" />
+                    <span>GitHub</span>
+                    <ExternalLink className="w-3 h-3 opacity-60" />
+                  </a>
+
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-[#30363D] bg-[#161B22] hover:border-[#58A6FF]/60 hover:text-[#58A6FF] text-[#E6EDF3] font-mono text-xs transition-colors"
+                  >
+                    <LinkedInIcon className="w-4 h-4" />
+                    <span>LinkedIn</span>
+                    <ExternalLink className="w-3 h-3 opacity-60" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-[#30363D] bg-[#0D1117] hover:border-[#3FB950]/60 text-[#E6EDF3] font-mono text-xs transition-colors cursor-pointer"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-4 h-4 text-[#3FB950]" />
+                        <span className="text-[#3FB950]">Email Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4 text-[#8B949E]" />
+                        <span>Copy Email</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={onOpenTerminal}
+                    className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg border border-[#21262D] hover:border-[#30363D] text-[#8B949E] hover:text-[#E6EDF3] font-mono text-xs transition-colors cursor-pointer"
+                  >
+                    <Terminal className="w-3.5 h-3.5 text-[#3FB950]" />
+                    <span>Run Shell</span>
+                  </button>
+                </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenFile('hydroponic')}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#2EA043] hover:bg-[#3FB950] text-[#0D1117] font-mono text-xs font-bold transition-all shadow-lg shadow-[#2EA043]/15 cursor-pointer"
-                >
-                  <span>Explore Projects</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-[#30363D] bg-[#161B22] hover:border-[#58A6FF]/60 hover:text-[#58A6FF] text-[#E6EDF3] font-mono text-xs transition-colors"
-                >
-                  <GitHubIcon className="w-4 h-4" />
-                  <span>GitHub</span>
-                  <ExternalLink className="w-3 h-3 opacity-60" />
-                </a>
-
-                <a
-                  href={PROFILE.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-[#30363D] bg-[#161B22] hover:border-[#58A6FF]/60 hover:text-[#58A6FF] text-[#E6EDF3] font-mono text-xs transition-colors"
-                >
-                  <LinkedInIcon className="w-4 h-4" />
-                  <span>LinkedIn</span>
-                  <ExternalLink className="w-3 h-3 opacity-60" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-[#30363D] bg-[#0D1117] hover:border-[#3FB950]/60 text-[#E6EDF3] font-mono text-xs transition-colors cursor-pointer"
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="w-4 h-4 text-[#3FB950]" />
-                      <span className="text-[#3FB950]">Email Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4 text-[#8B949E]" />
-                      <span>Copy Email</span>
-                    </>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onOpenTerminal}
-                  className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg border border-[#21262D] hover:border-[#30363D] text-[#8B949E] hover:text-[#E6EDF3] font-mono text-xs transition-colors cursor-pointer"
-                >
-                  <Terminal className="w-3.5 h-3.5 text-[#3FB950]" />
-                  <span>Run Shell</span>
-                </button>
+              {/* Developer Portrait Card */}
+              <div className="shrink-0 self-start lg:self-center">
+                <div className="w-40 sm:w-48 lg:w-56 rounded-xl border border-[#30363D] bg-[#0D1117] p-2 shadow-2xl">
+                  <div className="flex items-center justify-between px-1.5 pb-1.5 mb-1.5 border-b border-[#21262D]">
+                    <span className="font-mono text-[10px] text-[#8B949E]">avatar.jpg</span>
+                    <span className="inline-flex items-center gap-1 font-mono text-[9.5px] text-[#3FB950]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#3FB950]" />
+                      VERIFIED
+                    </span>
+                  </div>
+                  <div className="relative overflow-hidden rounded-lg border border-[#21262D] aspect-[4/5] bg-[#161B22]">
+                    <img
+                      src={prasannaPhoto}
+                      alt="Prasanna S"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="pt-2 px-1 flex items-center justify-between font-mono text-[10px] text-[#8B949E]">
+                    <span>PRASANNA_S</span>
+                    <span className="text-[#58A6FF]">B.E. CSE</span>
+                  </div>
+                </div>
               </div>
             </div>
           </section>

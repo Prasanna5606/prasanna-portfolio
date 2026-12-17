@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Search, PanelLeft, Terminal, Sparkles, MapPin, GraduationCap } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import prasannaPhoto from '../assets/prasanna.jpg';
 
 interface TitleBarProps {
   onOpenCommandPalette: () => void;
@@ -109,9 +110,16 @@ export const TitleBar: React.FC<TitleBarProps> = ({
                 </span>
                 <span className="font-mono text-[10px] text-[#8B949E]">2027 GRAD</span>
               </div>
-              <p className="text-xs text-[#E6EDF3] font-medium mb-2">
-                {PROFILE.name} — {PROFILE.role}
-              </p>
+              <div className="flex items-center gap-2.5 mb-2.5">
+                <img
+                  src={prasannaPhoto}
+                  alt="Prasanna S"
+                  className="w-9 h-9 rounded-lg object-cover object-top border border-[#30363D] shrink-0"
+                />
+                <p className="text-xs text-[#E6EDF3] font-medium leading-snug">
+                  {PROFILE.name} — {PROFILE.role}
+                </p>
+              </div>
               <div className="space-y-1.5 text-[11px] text-[#8B949E] mb-3">
                 <div className="flex items-center gap-1.5">
                   <GraduationCap className="w-3.5 h-3.5 text-[#58A6FF] shrink-0" />

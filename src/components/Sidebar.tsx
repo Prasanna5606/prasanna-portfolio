@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { type FileId, WORKSPACE_FILES, PROFILE } from '../data/portfolioData';
 import { FileIcon } from './FileIcon';
+import prasannaPhoto from '../assets/prasanna.jpg';
 
 interface SidebarProps {
   activeFile: FileId;
@@ -154,12 +155,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span>ready</span>
           </span>
         </div>
-        <div className="rounded-md border border-[#21262D] bg-[#161B22]/60 px-2.5 py-2">
-          <div className="font-mono text-[11px] text-[#E6EDF3] font-medium truncate">
-            {PROFILE.name}
-          </div>
-          <div className="font-mono text-[10px] text-[#8B949E] truncate">
-            KCET Trichy • CGPA {PROFILE.cgpa}
+        <div className="rounded-md border border-[#21262D] bg-[#161B22]/60 px-2.5 py-2 flex items-center gap-2.5">
+          <img
+            src={prasannaPhoto}
+            alt="Prasanna S"
+            className="w-8 h-8 rounded-md object-cover object-top border border-[#30363D] shrink-0"
+          />
+          <div className="min-w-0">
+            <div className="font-mono text-[11px] text-[#E6EDF3] font-medium truncate">
+              {PROFILE.name}
+            </div>
+            <div className="font-mono text-[10px] text-[#8B949E] truncate">
+              KCET Trichy • CGPA {PROFILE.cgpa}
+            </div>
           </div>
         </div>
       </div>
